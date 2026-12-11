@@ -1,0 +1,20 @@
+# Ambiente virtuale
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset pesanti e repository di riferimento (clonati/scaricati localmente)
+progetto_D_SLIDe/data/raw/*.csv
+progetto_D_SLIDe/reference_repo/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
