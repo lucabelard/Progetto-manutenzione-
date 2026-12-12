@@ -28,6 +28,7 @@ La valutazione avviene campione per campione tramite il metodo `diagnose_sample(
 - **Separatore CSV**: punto e virgola (`;`), sia per i file di input che per quelli di output.
 - **Colonne di input** (20 totali): `t` seguita dai 19 segnali nell'ordine:
   `B`, `FS2`, `TS21`, `GV3`, `FS3`, `TS31`, `SP31`, `CV31`, `TS32`, `SP32`, `CV32`, `GV4`, `FS4`, `TS41`, `SP41`, `CV41`, `TS42`, `SP42`, `CV42`.
+  Attenzione: nei dataset di training scaricati dal sito (`nf11.csv`, `nf12.csv`, `nf13.csv`) la colonna della temperatura in ingresso alla sezione 3 si chiama `TS2` anziche' `TS21`. Prima di passare i dati al template `DiagnosisSystemClass.py` occorre quindi rinominare `TS2` -> `TS21` (opzione `align_template_names=True` in `src/data_loader.py`).
 - **Colonne di output** (24 totali, scritte da `run_diagnoser.py`):
   `sample_time`, `computation_time`, `fault_detection`, `fault_isolation_0` ... `fault_isolation_15`, `cyber_detection`, `cyber_isolation_0` ... `cyber_isolation_3`.
 - **Timeout**: `run_diagnoser.py` impone un limite di `0.1` secondi per singolo campione (controllato dopo i primi 5 campioni, `time_idx > 5`). Se viene superato, l'esecuzione si interrompe.
