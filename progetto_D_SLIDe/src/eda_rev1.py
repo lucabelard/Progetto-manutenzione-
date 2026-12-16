@@ -97,15 +97,15 @@ def plot_control_loops(datasets: dict[str, pd.DataFrame], out_dir: Path) -> None
             ax0.set_title(f"Anello {loop_id} - {label}")
             ax0.legend(loc="upper right")
             if col_idx == 0:
-                ax0.set_ylabel("Temperatura [C]")
+                ax0.set_ylabel("Temperatura [°C]")
 
             # Riga 2: Errore di inseguimento e = SP - T
             ax1 = axes[1, col_idx]
-            ax1.plot(t_h, err, linewidth=0.7, color="#2ca02c", label=f"e = {sp_col} - {ts_col} (RMSE={rmse:.2f} C)")
+            ax1.plot(t_h, err, linewidth=0.7, color="#2ca02c", label=f"e = {sp_col} - {ts_col} (RMSE={rmse:.2f} °C)")
             ax1.axhline(0.0, color="black", linewidth=0.7, linestyle=":")
             ax1.legend(loc="upper right")
             if col_idx == 0:
-                ax1.set_ylabel("Errore e [C]")
+                ax1.set_ylabel("Errore e [°C]")
 
             # Riga 3: Segnale di controllo CV
             ax2 = axes[2, col_idx]
@@ -206,7 +206,7 @@ def plot_steam_flows(datasets: dict[str, pd.DataFrame], out_dir: Path) -> None:
 def plot_thermal_profile(datasets: dict[str, pd.DataFrame], out_dir: Path) -> None:
     """Profilo termico lungo la linea vapore: TS2 -> TS31 -> TS32 -> TS41 -> TS42."""
     temp_cols = ["TS2", "TS31", "TS32", "TS41", "TS42"]
-    labels = ["T2^S\n(TS2)", "T3.1^S\n(TS31)", "T3.2^S\n(TS32)", "T4.1^S\n(TS41)", "T4.2^S\n(TS42)"]
+    labels = ["$T_2^S$\n(TS2)", "$T_{3.1}^S$\n(TS31)", "$T_{3.2}^S$\n(TS32)", "$T_{4.1}^S$\n(TS41)", "$T_{4.2}^S$\n(TS42)"]
     x = np.arange(len(temp_cols))
 
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.2))
@@ -221,11 +221,11 @@ def plot_thermal_profile(datasets: dict[str, pd.DataFrame], out_dir: Path) -> No
         stds = [df[c].std() for c in temp_cols]
         ax0.errorbar(
             x + offsets[name], means, yerr=stds, fmt="-o", capsize=4,
-            linewidth=1.3, markersize=5, label=f"{name} (media +- std)", color=colors[name],
+            linewidth=1.3, markersize=5, label=f"{name} (media ± std)", color=colors[name],
         )
     ax0.set_xticks(x)
     ax0.set_xticklabels(labels)
-    ax0.set_ylabel("Temperatura [C]")
+    ax0.set_ylabel("Temperatura [°C]")
     ax0.set_title("Profilo termico medio lungo la linea vapore")
     ax0.legend(loc="upper left")
 
@@ -236,7 +236,7 @@ def plot_thermal_profile(datasets: dict[str, pd.DataFrame], out_dir: Path) -> No
     for c in temp_cols:
         ax1.plot(t_h, df13[c].iloc[::5], linewidth=0.9, label=c)
     ax1.set_xlabel("Tempo [h]")
-    ax1.set_ylabel("Temperatura [C]")
+    ax1.set_ylabel("Temperatura [°C]")
     ax1.set_title("Andamento delle temperature lungo la linea (nf13, 24 h)")
     ax1.legend(loc="center right", ncol=2)
 

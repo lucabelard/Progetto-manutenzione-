@@ -1,7 +1,7 @@
 # Progetto D - SAFEPROCESS 2027 (SLIDe Benchmark)
 
 Progetto di gruppo sul benchmark SLIDe (Steam Line Intrusion Detection Benchmark).
-L'obiettivo del progetto e' lo sviluppo dei due moduli richiesti dal benchmark:
+L'obiettivo del progetto è lo sviluppo dei due moduli richiesti dal benchmark:
 - rilevamento e isolamento guasti di processo (16 guasti fisici);
 - rilevamento e isolamento cyberattacchi sui 4 anelli di controllo (3.1, 3.2, 4.1, 4.2).
 
